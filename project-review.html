@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 제안을 시험하고 프로젝트 고치기 · AI 활용 리터러시 · 7~14차시</title><style>:root{--accent:#174d66}:root{--ink:#172d36;--line:#b4c4c8}*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:1rem/1.65 "맑은 고딕",system-ui,sans-serif}main{max-width:54rem;margin:auto;padding:1rem}header,section{border:1px solid var(--line);border-radius:.8rem;background:white;padding:clamp(1rem,3vw,1.7rem);margin-bottom:1rem}h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:clamp(1.6rem,4vw,2.4rem)}h2{font-size:1.4rem}h3{font-size:1.08rem}a{color:var(--accent)}nav,.controls,.student{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}nav a,button{font:inherit;font-weight:650;background:white;color:var(--accent);border:1px solid var(--accent);border-radius:.45rem;padding:.4rem .7rem;cursor:pointer}button[type=submit]{background:var(--accent);color:white}button:disabled{opacity:.45;cursor:default}.slide,.source{background:#f0f5f5;padding:1rem;margin:.55rem 0 1rem;border-left:4px solid var(--accent)}.source p:last-child{margin-bottom:0}table{border-collapse:collapse;width:100%;margin:.3rem 0 .6rem}td,th{border:1px solid var(--line);padding:.18rem .4rem;text-align:left}caption{text-align:left;font-size:.88em}.student label{flex:1 1 6rem;min-width:0}label{display:block;font-weight:bold;margin:.6rem 0}label small{display:block;font-weight:normal}input,textarea{width:100%;max-width:100%;font:inherit;padding:.42rem;border:1px solid #80959a;border-radius:.35rem}textarea{display:block;min-height:4rem;resize:vertical}.paper{display:none}.sheet-list{padding-left:1.55rem}.sheet-list li{margin:.45rem 0}.course{font-weight:bold;color:var(--accent)}@page{size:A4 portrait;margin:12mm 15mm}@media print{body{background:white;font-size:9.5pt;line-height:1.3}main{padding:0}header,#slides,#assignment,button,.screen{display:none!important}#worksheet{border:0;margin:0;padding:0}.paper{display:block}.source{padding:2.5mm;margin:2mm 0 3mm;border:1px solid #8f9fa2}.source h3{font-size:10pt}h2{font-size:16pt}.sheet-list{margin:2mm 0}.sheet-list li{margin:1mm 0;break-inside:avoid}.sheet-list li:after{content:'';display:block;height:10mm;border-bottom:1px solid #819293}.source p{margin:1mm 0}td,th{padding:1mm}h3{margin:1mm 0}}
+#filled{display:none}@media print{body.filled-mode #worksheet{display:none}body.filled-mode #filled{display:block;border:0;padding:0}#filled dl{margin:0}#filled dt{font-weight:bold;color:var(--accent);border-bottom:1px solid #aaa;margin-top:2mm}#filled dd{margin:.8mm 0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}#filled p{margin-bottom:2mm}}</style></head>
+<body><main><header><a href="index.html">AI 활용 리터러시 홈</a>　<a href="response-check.html">앞 차시 기록</a><p class="course">AI 활용 리터러시 · 7~14차시</p><h1>AI 제안을 시험하고 프로젝트 고치기</h1><p>가상 조립 작업대의 보급 표시 문제를 맡았습니다. 보유한 재료와 시험 기록을 바탕으로 AI 제안을 고른 뒤, 팀이 직접 바꾼 내용과 확인한 결과를 적으세요.</p>
+<nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2>
+<article class="slide"><h3>7차시 · 아이디어와 재료</h3><p>아래 작업대 기록에서 사용자가 놓치는 순간을 찾으세요. 재료함에서 바로 쓸 수 있는 것과 구매·검토가 필요한 것을 나눈 뒤 두 제안의 실현 가능성을 비교합니다.</p></article>
+<article class="slide"><h3>8차시 · 기획 초안</h3><p>도와줄 사용자 한 명, 바꿀 동작 한 가지, 성공을 판단할 표시 기준을 정하세요. 예시 기획서 문구 ‘재고 관리를 전부 자동화한다’를 이번 모형으로 확인할 수 있는 범위로 좁혀 보세요.</p></article>
+<article class="slide"><h3>9차시 · 요청 메일과 회의록</h3><p>가상 자재 담당자에게 필요한 재료나 조건을 확인하는 한 문장과, 회의에서 채택·기각한 안 및 담당 업무를 한 줄씩 적습니다. 확인되지 않은 견적 금액에는 ‘미확인’을 표시합니다.</p></article>
+<article class="slide"><h3>10차시 · 코드 제안 시험</h3><p>요구는 2개 이하에서 보급 요청 표시입니다. 모의 제안 count &lt; 2에 1·2·3을 각각 넣어 보세요. 사용자가 기대하는 값과 어긋난 행을 찾아 질문과 조건을 고칩니다.</p></article>
+<article class="slide"><h3>11차시 · 중간 보고 보완</h3><p>‘항상 정확하다’는 보고를 검토하세요. 어느 수량을 시험했고 몇 번 관찰했나요? 확인한 범위를 넘는 문장 하나를 줄이고 빠진 조건을 적습니다.</p></article>
+<article class="slide"><h3>12차시 · 시제품 기록</h3><p>아래 A안과 B안의 세 시험을 같은 잔량끼리 대조합니다. 실습대에서 시험했다면 자료 출처, 입력값, 달라진 표시를 직접 기록하고 가상 실험과 구분하세요.</p></article>
+<article class="slide"><h3>13차시 · 비판과 재수정</h3><p>‘수량을 한 번도 입력하지 않으면 어떻게 되나요?’라는 동료 질문을 검토하세요. 현재 데이터로 답할 수 있는지 판단하고, 다음에 확인할 사례를 정합니다.</p></article>
+<article class="slide"><h3>14차시 · 발표 자료와 리허설</h3><p>처음 요청, 제안 선택, 실패한 경계값, 수정 뒤 관찰 순으로 1분간 설명하세요. 어느 부분이 팀의 결정인지 표시하고 확인된 결론과 남은 한계를 나눕니다.</p></article>
+<div class="controls"><button type="button" id="previous">이전 장</button><span id="position" aria-live="polite"></span><button type="button" id="next">다음 장</button></div></section>
+<section id="worksheet"><p class="course">AI 활용 리터러시 · 7~14차시</p><h2>프로젝트 문제 해결·AI 활용 기록</h2><p class="paper">반 ______ 번호 ______ 이름 __________</p>
+<div class="source"><h3>가상 작업 기록 · 조립 부품 보급 표시</h3><p>보급 담당자는 상자 잔량이 <b>2개 이하</b>일 때 표시를 요청했다. 모형에 있는 것은 수량 입력 버튼과 표시등이다. 카메라와 통신 장치는 아직 없다.</p><p><b>모의 AI 제안 ①</b> 카메라로 품종과 수량을 분류해 자동 주문한다. <b>②</b> 입력한 잔량 count가 2 미만일 때 표시등을 켠다.</p><table><caption>수업용 모의 시험표 · 표시등 관찰 결과</caption><tr><th>잔량</th><th>1개</th><th>2개</th><th>3개</th></tr><tr><th>A안</th><td>켜짐</td><td>꺼짐</td><td>꺼짐</td></tr><tr><th>B안</th><td>켜짐</td><td>켜짐</td><td>꺼짐</td></tr></table></div><ol class="sheet-list"><li><b>문제와 범위</b>　사용자, 해결할 동작, 보유 재료와 제외한 범위를 적으세요.</li>
+<li><b>채택·기각 기록</b>　어떤 제안의 어떤 부분을 쓰거나 버렸는지 작업 기록과 연결하세요.</li>
+<li><b>질문과 협업 기록</b>　수정할 내용을 묻는 AI 질문, 자재 담당자에게 물을 말, 회의 결정·담당을 적으세요.</li>
+<li><b>시험 출처와 전후 비교</b>　모의 표 또는 실습대 중 출처를 밝히고 1·2·3개에서 두 결과를 비교하세요.</li>
+<li><b>팀의 수정과 근거</b>　수정 전후 조건식 또는 규칙, 바꾼 이유와 근거가 되는 수량을 적으세요.</li>
+<li><b>발표 주장과 한계</b>　확인한 결과, 아직 시험하지 않은 조건, 다음 시험 한 가지를 적으세요.</li></ol><button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제</h2><p>가상 조립 작업대의 보급 표시 문제를 맡았습니다. 보유한 재료와 시험 기록을 바탕으로 AI 제안을 고른 뒤, 팀이 직접 바꾼 내용과 확인한 결과를 적으세요. 작성본을 인쇄하거나 파일을 내려받아 선생님께 전달하세요.</p>
+<form id="answer-form" data-tool="aiproject" data-task="AI 활용 리터러시 · 7~14차시 · 프로젝트 문제 해결·AI 활용 기록">
+<div class="student"><label>반<input required name="cls" maxlength="40"></label><label>번호<input required name="num" maxlength="40"></label><label>이름<input required name="student" maxlength="40"></label></div>
+<label for="scope">문제와 범위<small>사용자, 해결할 동작, 보유 재료와 제외한 범위를 적으세요.</small></label><textarea id="scope" name="scope" data-label="문제와 범위" maxlength="180" required></textarea>
+<label for="decision">채택·기각 기록<small>어떤 제안의 어떤 부분을 쓰거나 버렸는지 작업 기록과 연결하세요.</small></label><textarea id="decision" name="decision" data-label="채택·기각 기록" maxlength="180" required></textarea>
+<label for="request">질문과 협업 기록<small>수정할 내용을 묻는 AI 질문, 자재 담당자에게 물을 말, 회의 결정·담당을 적으세요.</small></label><textarea id="request" name="request" data-label="질문과 협업 기록" maxlength="180" required></textarea>
+<label for="test">시험 출처와 전후 비교<small>모의 표 또는 실습대 중 출처를 밝히고 1·2·3개에서 두 결과를 비교하세요.</small></label><textarea id="test" name="test" data-label="시험 출처와 전후 비교" maxlength="180" required></textarea>
+<label for="change">팀의 수정과 근거<small>수정 전후 조건식 또는 규칙, 바꾼 이유와 근거가 되는 수량을 적으세요.</small></label><textarea id="change" name="change" data-label="팀의 수정과 근거" maxlength="180" required></textarea>
+<label for="pitch">발표 주장과 한계<small>확인한 결과, 아직 시험하지 않은 조건, 다음 시험 한 가지를 적으세요.</small></label><textarea id="pitch" name="pitch" data-label="발표 주장과 한계" maxlength="180" required></textarea>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section>
+<section id="filled"><h2>프로젝트 문제 해결·AI 활용 기록</h2><p></p><dl></dl></section></main><script>
+const slides=Array.from(document.querySelectorAll('.slide'));
+let current=0;
+function show(index){
+  current=index;
+  slides.forEach((slide,i)=>slide.hidden=i!==current);
+  document.getElementById('previous').disabled=current===0;
+  document.getElementById('next').disabled=current===slides.length-1;
+  document.getElementById('position').textContent=(current+1)+' / '+slides.length;
+}
+document.getElementById('previous').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+show(0);
+const filled=document.getElementById('filled');
+document.getElementById('print').onclick=()=>{document.body.classList.remove('filled-mode');window.print()};
+document.getElementById('printFilled').onclick=()=>{
+  const form=document.getElementById('answer-form');
+  if(!form.reportValidity())return;
+  filled.querySelector('p').textContent=['cls','num','student'].map(name=>form.elements.namedItem(name).value.trim()).join(' · ');
+  const list=filled.querySelector('dl');list.replaceChildren();
+  for(const input of form.querySelectorAll('textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+    const label=document.createElement('dt'), answer=document.createElement('dd');
+    label.textContent=input.dataset.label;answer.textContent=input.value.trim();list.append(label,answer);
+  }
+  document.body.classList.add('filled-mode');window.print();
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('filled-mode'));
+const form=document.getElementById('answer-form');
+const status=document.getElementById('status');
+form.oninput=e=>{e.target.setCustomValidity('');status.textContent=''};
+let previousContent='', id='';
+form.onsubmit=e=>{
+  e.preventDefault();
+  for(const input of form.querySelectorAll('input,textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+  }
+  const value=key=>form.elements.namedItem(key).value.trim();
+  const answer={type:'practice-answer-v1',tool:form.dataset.tool,cls:value('cls'),num:value('num'),name:value('student'),task:form.dataset.task,
+    answers:Array.from(form.querySelectorAll('textarea'),input=>input.dataset.label+' · '+input.value.trim())};
+  const content=JSON.stringify(answer);
+  if(content!==previousContent){id=crypto.randomUUID();previousContent=content}
+  answer.id=id;
+  const href=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=href;link.download=[answer.tool,answer.cls,answer.num,answer.name].join('_').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_')+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),2000);
+  status.textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+};
+</script></body></html>
