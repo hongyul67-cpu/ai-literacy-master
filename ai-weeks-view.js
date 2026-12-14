@@ -74,10 +74,36 @@
     nav.after(hw);
   }
 
+  function mountRelated() {
+    if (!window.SlideRelated) return;
+    slides.forEach((slide, index) => {
+      const w=weeks.filter(x=>W.start[x]-1<=index).at(-1);
+      if (!w) return;
+      const file='class-w'+pad(w)+'.html';
+      const items=[
+        {label:'이 사례 PC 짝 활동',url:HB+file+'#practice'},
+        {label:'이 사례 A4 활동지',url:HB+file+'?paper=1'},
+        {label:'기존 유인물 · 이어 풀기',url:HB+'w'+pad(w)+'.html'}
+      ];
+      slide.append(window.SlideRelated.create({
+        key:'ai-literacy/'+location.pathname.split('/').pop()+'/'+String(index+1),
+        items,editable:true
+      }));
+    });
+  }
+  if (window.SlideRelated) mountRelated();
+  else {
+    const resources=document.createElement('script');
+    resources.src=location.protocol==='file:' ? '../links/slide-related.js' : 'https://hongyul67-cpu.github.io/links/slide-related.js';
+    resources.onload=mountRelated;
+    document.head.append(resources);
+  }
+
   let shown = 0;
   function setWeek(w) {
     if (w === shown) return; shown = w;
-    strip.innerHTML = `<a href="${HB}w${pad(w)}.html">${w}주 유인물</a><a href="${has ? '#practice' : '#practice-w' + w}">${w}주 확인 연습</a><a href="${HB}m${m}-plus.html">보충지 ${m}</a><a href="#assignment">파일 과제</a>`;
+    const school = w <= 16 ? `<a href="index.html?teacherUnit=${w}">학교 ${w}차시 설명·활동지</a>` : '';
+    strip.innerHTML = `${school}<a href="handout/class-w${pad(w)}.html#practice">이 사례 PC 짝 활동</a><a href="handout/class-w${pad(w)}.html?paper=1">이 사례 A4 활동지</a><a href="${HB}w${pad(w)}.html">${w}주 유인물</a><a href="${has ? '#practice' : '#practice-w' + w}">${w}주 확인 연습</a><a href="${HB}m${m}-plus.html">보충지 ${m}</a><a href="#assignment">파일 과제</a>`;
     const d = W.demo[w];
     demo.innerHTML = '';
     if (d) {
