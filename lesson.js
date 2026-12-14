@@ -2,16 +2,19 @@
    AI 활용 리터러시 — 수업 슬라이드 원고 (교실 앞 화면용)
    · 화면은 공용 links/board-pro.js 가 그린다. 이 파일은 원고만.
    · 그림은 figs.js(배우기와 같은 그림). fig.js · figs.js 를 이 파일보다 먼저 부른다.
-   · pts 안의 {{답}} 은 눌러야 보이는 빈칸. 빈칸 답이 그림 글자에 있으면 그림을 붙이지 않는다.
+   · 설명 그림의 이름표는 장을 열 때부터 보인다. pts 안의 {{답}}은 함께 복습할 때 열어 본다.
    · 차시 = 한 덱. 16차시 운영안(1번_AI활용리터러시_차시별운영안.docx) 순서 그대로.
    ══════════════════════════════════════════════════════════════ */
 window.LESSON_UNITS = [
 { n:1, title:'생성형 AI란 무엇인가 + SenGPT 첫 체험', slides:[
-  { t:'스마트팩토리에서 AI는 어떻게 쓰일까?', pts:[
+  { t:'스마트팩토리에서 AI는 어떻게 쓰일까?', fig:'gen', cap:'위쪽은 미리 정한 갈래, 아래쪽은 새로 만든 결과', pts:[
       '이 수업은 16차시 — 1단계 집중 실습(1~6) · 2단계 캡스톤 문제해결 세션(7~14) · 3단계 발표(15~16).',
       '캡스톤 디자인 수업과 같은 주차에 나란히 갑니다. 막힌 문제를 AI로 풉니다.',
       '평가: 프롬프트 설계 30 · AI 비판적 수용 25 · 캡스톤 AI 활용 30 · 발표·포트폴리오 15.'],
-    ask:'여러분이 써 본 AI 도구는? 어디에 썼나요?' },
+    ask:'그림 위쪽에서 고른 갈래 하나와, 아래쪽에서 새로 만든 결과 하나를 손으로 짚어 보세요.',
+    assessment:{q:'가상 검사 기록에는 8시 1개, 9시 3개, 원인 조사 중이라고 적혀 있습니다. 생성형 AI가 만든 교대 문장 중 기록만으로 확인할 수 있는 것은?',
+      o:['오전 흠집 4개, 원인은 조사 중입니다.','흠집은 모두 3개입니다.','롤러가 닳아 흠집이 났습니다.'],a:0,
+      e:'1개와 3개를 더하면 4개입니다. 원인 칸에는 조사 중이라고 적혀 있어 롤러 마모를 단정할 수 없습니다.'} },
   { t:'기존 AI vs 생성형 AI', fig:'gen', cap:'분류·판단 vs 창작·생성', pts:[
       '기존 AI는 들어온 것을 분류·판단한다 — 스팸 필터, 불량 판정.',
       '생성형 AI는 말로 시키면 새 결과물을 {{만들어 낸다}} — 글·코드·그림.',
@@ -215,7 +218,7 @@ window.LESSON_UNITS = [
 ];
 
 /* ── 뷰어가 읽는 모양(LESSON + LESSON_DECK)으로 펼친다 ──
-   빈칸 답이 그림 글자에 있는 장은 그림을 붙이지 않는다(그림이 답을 알려 줌). */
+   설명 그림의 표기를 먼저 보여 주고, 형성평가 문항은 별도 묶음에서 연다. */
 (function () {
   var LESSON = [], DECK = [];
   (window.LESSON_UNITS || []).forEach(function (u) {
@@ -223,9 +226,9 @@ window.LESSON_UNITS = [
     (u.slides || []).forEach(function (s) {
       idx.push(LESSON.length);
       LESSON.push({ u: name, t: s.t,
-        svg: (s.fig && window.FIG && FIG.has && FIG.has(s.fig)) ? FIG.svgOf(s.fig, { labels: false }) : '',
+        svg: (s.fig && window.FIG && FIG.has && FIG.has(s.fig)) ? FIG.svgOf(s.fig) : '',
         cap: s.cap, pts: s.pts, ask: s.ask,
-        ansq: s.ansq, anso: s.anso, ansa: s.ansa, anse: s.anse, keep: s.keep });
+        ansq: s.ansq, anso: s.anso, ansa: s.ansa, anse: s.anse, assessment: s.assessment, keep: s.keep });
     });
     DECK.push({ n: u.n, name: name, idx: idx });
   });
