@@ -45,6 +45,10 @@
   const unmask = t => String(t).replace(/\{\{(.*?)\}\}/g, '$1');
   const style = document.createElement('style');
   style.textContent = `
+    /* 낮은 교실 화면에서도 그림 아래 자료 메뉴는 학생 활동에 필요하다. */
+    #bp-in .bp-cap:has(.ai-material-links){display:block!important}
+    #bp-in:is(.compact,.tight,.tighter) .ai-material-links{gap:2px 12px;padding:1px 0}
+    #bp-in:is(.compact,.tight,.tighter) .ai-material-links a{display:inline-flex;align-items:center;min-height:26px;font-size:14px;line-height:1.3}
     .ai-material-links{display:flex;flex-wrap:wrap;gap:.35rem .75rem;padding:.35rem 0;justify-content:center}.ai-material-links a{font-size:.92rem;color:#105b6c;text-decoration:underline}
     .ai-material-dialog{width:min(900px,95vw);height:min(850px,93dvh);box-sizing:border-box;padding:0;border:1px solid #719495;border-radius:9px;color:#19383e}.ai-material-dialog::backdrop{background:#152d38b8}
     .ai-material-dialog[open]{display:flex;flex-direction:column}.ai-material-dialog header{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.5rem .75rem}.ai-material-dialog button,.ai-print{font:inherit;padding:.45em .7em;cursor:pointer}.ai-material-dialog iframe{width:100%;border:0;flex:1}
