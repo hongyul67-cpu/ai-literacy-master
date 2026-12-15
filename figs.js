@@ -138,10 +138,10 @@ cross: { cap:'교차 검증 4단계 — 표시 → 출처 캐묻기 → 공식 �
     b+=F.t(16,130,'통계 → 통계청(KOSIS)·교육부',{size:14}); b+=F.t(16,156,'법·지침 → 국가법령정보센터',{size:14});
     b+=F.t(16,182,'부품 → 데이터시트',{size:14});
     b+=F.box(284,124,180,70,{fill:'#fff',c:C.grayM});
-    b+=F.t(300,144,'✔ 맞음',{size:14,c:C.green,b:1}); b+=F.t(300,166,'✕ 틀림',{size:14,c:C.red,b:1}); b+=F.t(300,186,'？ 자료 없음(지어냄)',{size:14,c:C.orange,b:1});
+    b+=F.t(300,144,'✔ 맞음',{size:14,c:C.green,b:1}); b+=F.t(300,166,'✕ 틀림',{size:14,c:C.red,b:1}); b+=F.t(300,186,'？ 확인 못 함',{size:14,c:C.orange,b:1});
     return F.svg(480,212,b); } },
 
-code: { cap:'AI 코드 고치기 — 오류 메시지를 그대로 붙여 넣고, 고친 코드도 다시 시험한다',
+code: { cap:'AI 코드 고치기 — 민감정보를 지우고 오류를 확인한 뒤, 고친 코드도 다시 시험한다',
   draw: function(){ var F=FIG, C=F.C, b='';
     b+=F.box(16,24,120,50,{label:'RCIF로\n코드 요청',size:14,fill:C.blueL,c:C.blue,b:1});
     b+=F.arrow(136,49,176,49,{c:C.ink});
@@ -149,7 +149,7 @@ code: { cap:'AI 코드 고치기 — 오류 메시지를 그대로 붙여 넣고
     b+=F.arrow(304,49,344,49,{c:C.ink});
     b+=F.box(344,24,120,50,{label:'오류?',fill:C.yellowL,b:1});
     b+=F.arrow(404,74,404,120,{c:C.red}); b+=F.t(412,98,'예',{size:13,c:C.red});
-    b+=F.box(310,120,154,54,{label:'오류 메시지\n그대로 붙여 넣기',size:14,fill:C.redL,c:C.red,b:1});
+    b+=F.box(310,120,154,54,{label:'개인 경로 제거\n오류·줄 번호 유지',size:14,fill:C.redL,c:C.red,b:1});
     b+=F.arrow(310,147,250,147,{c:C.ink});
     b+=F.box(120,120,130,54,{label:'AI 수정 코드\n(또 틀릴 수 있음)',size:13,fill:C.orangeL,c:C.orange});
     b+=F.route([[185,120],[185,96],[240,96],[240,74]],{c:C.ink});
@@ -169,7 +169,7 @@ email: { cap:'이메일 5대 구성 요소와 회의록 6항목',
     b+=F.t(350,256,'메모에 없는 내용은 지운다',{a:'m',size:13,c:C.red,b:1});
     return F.svg(480,276,b); } },
 
-session: { cap:'문제해결 세션 50분 — 현황 공유 10 · AI 문제해결 25 · 교차 검토 10 · 계획 기록 5',
+session: { cap:'10차시 예시 50분 — 현황 공유 10 · AI 문제해결 25 · 교차 검토 10 · 계획 기록 5',
   draw: function(){ var F=FIG, C=F.C, b='';
     var L=[['현황 공유',10,C.grayL,C.ink],['AI 문제해결',25,C.blueL,C.blue],['교차 검토',10,C.greenL,C.green],['계획 기록',5,C.orangeL,C.orange]];
     var x=16, W=448/50;
@@ -185,13 +185,13 @@ session: { cap:'문제해결 세션 50분 — 현황 공유 10 · AI 문제해�
 
 log: { cap:'AI 활용 로그 한 줄 — 문제 → 프롬프트 → AI 답 → 검증 → 결과',
   draw: function(){ var F=FIG, C=F.C, b='';
-    var L=[['막힌 문제','DHT11이\n-999 출력'],['프롬프트','그대로\n붙여 넣기'],['AI 답','요약\n2줄'],['검증','데이터시트\n확인'],['결과','해결']];
+    var L=[['막힌 문제','DHT11이\n-999 출력'],['프롬프트','개인정보\n제외'],['AI 답','요약\n2줄'],['검증','데이터시트\n확인'],['결과','해결']];
     L.forEach(function(x,i){ var X=12+i*92;
       b+=F.box(X,28,84,34,{fill:C.blueL,c:C.blue,label:x[0],size:14,b:1});
       b+=F.box(X,66,84,64,{fill:'#fff',c:C.grayM,label:x[1],size:13});
       if(i<4) b+=F.arrow(X+84,45,X+92,45,{c:C.blue,w:1.4});
     });
-    b+=F.t(240,158,'매 세션 직후 · 프롬프트는 쓴 그대로',{a:'m',size:15,b:1});
+    b+=F.t(240,158,'매 세션 직후 · 민감정보 제외',{a:'m',size:15,b:1});
     b+=F.t(240,184,'쌓이면 → 발표 ‘AI 활용 과정’ + 포트폴리오',{a:'m',size:14,c:C.sub});
     return F.svg(480,204,b); } },
 

@@ -51,7 +51,7 @@
     body.ai-resource{background:#fff;color:#182d32}.ai-resource .wrap{max-width:820px;margin:auto}.ai-resource .wrap>.top,.ai-resource .lbox,.ai-resource .lnav{display:none!important}
     .ai-resource #view>.card{padding:1em}.ai-resource #view>:not(.ai-visible){display:none!important}.ai-resource [data-copy],.ai-resource #rcAnchor{display:none!important}
     .ai-sheet{font:16px/1.45 "Malgun Gothic",sans-serif;max-width:780px;margin:auto;padding:1rem;color:#17353a}.ai-sheet h1{font-size:1.35em}.ai-sheet figure,.ai-visible figure{margin:.45em auto}.ai-sheet figure svg,.ai-visible figure svg{max-width:100%;height:auto;max-height:230px}.ai-response{display:block;font-weight:600;margin:.5em 0}.ai-response textarea,.ai-response .line{display:block;box-sizing:border-box;width:100%;margin:.2em 0}.ai-response textarea{font:inherit}.ai-sheet figcaption{font-size:.9em}.ai-sheet h2{font-size:1.05em}.ai-sheet h3{font-size:1em;margin:.7em 0 .15em}.ai-sheet table{border-collapse:collapse;width:100%;font-size:.9em}.ai-sheet th,.ai-sheet td{border:1px solid #7c9294;padding:.2em .35em}.ai-sheet tr{break-inside:avoid}.ai-sheet .line{border-bottom:1px solid #829697;height:1.25em}
-    @media print{@page{size:A4 portrait;margin:13mm}.ai-resource:has(>.ai-sheet)> :not(.ai-sheet){display:none!important}.ai-resource:not(:has(>.ai-sheet))> :not(.wrap){display:none!important}.ai-resource .card{break-inside:auto}.ai-resource textarea,.ai-resource tr{break-inside:avoid}.ai-resource>.ai-sheet{display:block!important;margin:0;padding:0;color:black;font-size:10pt}.ai-sheet .ai-print,.ai-material-links{display:none!important}.ai-sheet h3{break-after:avoid}.ai-sheet .line{height:5mm}.ai-sheet th,.ai-sheet td{padding:1.3mm}.ai-sheet p,.ai-sheet ul{margin:.35em 0}} `;
+    @media print{@page{size:A4 portrait;margin:13mm}.ai-resource:has(>.ai-sheet)> :not(.ai-sheet){display:none!important}.ai-resource:not(:has(>.ai-sheet))> :not(.wrap){display:none!important}.ai-resource .card{break-inside:auto}.ai-resource textarea,.ai-resource tr{break-inside:avoid}.ai-resource>.ai-sheet{display:block!important;margin:0;padding:0;color:black;font-size:10pt}.ai-sheet .ai-print,.ai-material-links{display:none!important}.ai-sheet h3{break-after:avoid}.ai-sheet .line{height:5mm}.ai-sheet .ai-response .line{height:20mm;border-bottom:1px solid #77898e}.ai-sheet .ai-response{break-inside:avoid}.ai-sheet th,.ai-sheet td{padding:1.3mm}.ai-sheet p,.ai-sheet ul{margin:.35em 0}} `;
   document.head.append(style);
 
   function contextHTML() {
@@ -84,11 +84,16 @@
   }
   function showMaterial() {
     document.body.classList.add('ai-resource');
+    if (mode === 'form' && useForm) {
+      const paper = document.createElement('article'); paper.className='ai-sheet';
+      paper.innerHTML='<button type="button" class="ai-print">A4 인쇄</button><h1>'+esc(session.out)+'</h1><p>'+session.n+'차시 · 응용 · 반 ______ 번호 ______ 이름 __________ 짝 __________</p>'+session.sheet.map(paperField).join('');
+      document.body.replaceChildren(paper); paper.querySelector('button').onclick=()=>window.print(); return;
+    }
     if (mode === 'paper') {
       const a = document.createElement('article'); a.className = 'ai-sheet';
-      a.innerHTML = '<button type="button" class="ai-print">A4 인쇄</button><h1>' + esc(useForm ? session.out : slide.t + ' 활동지') + '</h1><p>반 ______ 번호 ______ 이름 __________ 짝 __________</p>' + contextHTML() +
+      a.innerHTML = '<button type="button" class="ai-print">A4 인쇄</button><h1>' + esc(slide.t + ' 활동지') + '</h1><p>반 ______ 번호 ______ 이름 __________ 짝 __________</p>' + contextHTML() +
         '<p>작업자는 첫 결과를 적고 짝은 설명 장에서 근거를 찾아 확인합니다. 다음 항목에서 역할을 바꿉니다.</p>' +
-        slideTask(true) + (useForm ? session.sheet.map(paperField).join('') : '');
+        slideTask(true);
       document.body.replaceChildren(a); a.querySelector('button').onclick = () => window.print(); return;
     }
     if (mode === 'help') {
@@ -104,10 +109,15 @@
     c.innerHTML = contextHTML() + '<p>작업자가 첫 결과를 쓰면 짝이 근거를 짚어 확인합니다. 다음 항목에서 역할을 바꿉니다.</p>';
     c.insertAdjacentHTML('beforeend',slideTask(false));
     if (tasks[slide.t]) c.insertAdjacentHTML('beforeend','<p class="noprint">응용 · <a href="' + esc(taskURL(slide.t)) + '" target="_blank" rel="noopener">제출 과제 · ' + esc(tasks[slide.t][0]) + '</a> (화면 캡처를 붙여 파일로 냅니다)</p>');
-    if (useForm) sheet.classList.add('ai-visible');
+    if (useForm) {
+      sheet.classList.add('ai-visible');
+      const label = document.createElement('h2');
+      label.textContent='응용 · '+session.n+'차시 기록지';
+      sheet.prepend(label);
+    }
     sheet.before(c); saveSlideTask();
   }
-  if (params.has('slide') && mode && ['pc','paper','help'].includes(mode) && session) { showMaterial(); return; }
+  if (params.has('slide') && mode && ['pc','paper','help','form'].includes(mode) && session) { showMaterial(); return; }
 
   function resourceLink(label,url) {
     return '<a class="ai-material-open" href="' + esc(url) + '">' + esc(label) + '</a>';
@@ -116,9 +126,10 @@
     const info = SESS.find(row => s.u.startsWith(row.n + '차시 · '));
     const address = 'index.html?slide=' + i + '&material=';
     const links = [resourceLink('같은 사례 PC 활동지',address+'pc'),resourceLink('같은 사례 A4 활동지',address+'paper')];
+    if (Object.hasOwn(materials,s.t)) links.push(resourceLink('응용 · 차시 기록지 인쇄',address+'form'));
     if (info.learn?.length) links.push(resourceLink('보충 설명',address+'help'));
     const [name,week] = materials[s.t] || [];
-    if (week) links.push(resourceLink('다음 적용 · '+name,'handout/class-w'+String(week).padStart(2,'0')+'.html#practice'));
+    if (week) links.push(resourceLink('응용 · '+name,'handout/class-w'+String(week).padStart(2,'0')+'.html#practice'));
     if (tasks[s.t]) links.push(resourceLink('응용 · 제출 과제 · '+tasks[s.t][0],taskURL(s.t)),resourceLink('채점 도구(교사용)',TOOLS+encodeURIComponent('과제채점_도구_교사용.html')));
     if (s.t === '회의록은 사실 기록') links.push(resourceLink('교사 시범용 응용 · 클로드 실습 도우미 「회의록 정리」','https://hongyul67-cpu.github.io/claude-practice/#s2'));
     s.cap = (s.cap || '') + '<nav class="ai-material-links noprint" aria-label="이 설명 장 자료">' + links.join('') + '</nav>';

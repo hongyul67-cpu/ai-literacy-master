@@ -337,10 +337,10 @@ function vSess(v, n){
     <tbody>${s.flow.map(r=>`<tr><td class="st">${esc(r[0])}</td><td class="tm">${esc(r[1])}</td><td class="tch">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table>
   </div>
   ${learnBtns?`<div class="card"><h3>📖 먼저 읽을 배우기</h3><div class="lk">${learnBtns}</div></div>`:''}
-  ${prompts?`<div class="card"><h3>💬 예시 프롬프트</h3><div class="muted" style="margin-bottom:8px">복사해서 SenGPT에 넣어 보세요. [ ] 안은 우리 팀 내용으로 바꿉니다.</div>${prompts}</div>`:''}
+  ${prompts?`<div class="card"><h3>💬 예시 프롬프트</h3><div class="muted" style="margin-bottom:8px">가상 정보만 학교에서 허용한 도구에 넣어 보세요. [ ] 안은 우리 팀 내용으로 바꿉니다.</div>${prompts}</div>`:''}
   <div class="prog" id="prog"></div>
   <div class="card" id="sheet"><h3>📝 활동지 — ${esc(s.out)}</h3>
-    <div class="muted" style="margin-bottom:12px">쓰는 즉시 이 기기에 저장됩니다. 프롬프트는 <b>내가 보낸 그대로</b> 적어야 평가 자료가 됩니다.</div>
+    <div class="muted" style="margin-bottom:12px">쓰는 즉시 이 기기에 저장됩니다. <b>이름·개인 경로·비밀키는 입력 전에 지우고</b> 실제 질문과 확인 결과를 적으세요.</div>
     <div id="fields"></div>
     <div id="rcAnchor"></div>
   </div>
@@ -790,7 +790,7 @@ function openBoard(n){
   menu.push({icon:'📚', wide:true, title:`전체 이어서 (${ALL.length}장)`, desc:'1차시부터 16차시까지 순서대로', run:{kind:'lesson',deck:ALL}});
   menu.push({icon:'⬜', wide:true, title:'빈 칠판', desc:'판서만 — 팀별 막힌 문제를 적을 때', run:{kind:'blank'}});
   BoardPro.open({ title:'📽️ AI 활용 리터러시 · 수업 슬라이드',
-    sub:`요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 파란 빈칸은 눌러야 답이 보입니다. 16차시 · 슬라이드 ${ALL.length}장.`+(n?`<br>맨 앞이 <b>${n}차시</b>입니다.`:''),
+    sub:`그림 설명 → <b>같이 복습하자</b> → PC·A4 활동지. 형성평가는 각 차시 끝에서 별도로 엽니다. 파란 빈칸은 눌러야 답이 보입니다. 16차시 · 슬라이드 ${ALL.length}장.`+(n?`<br>맨 앞이 <b>${n}차시</b>입니다.`:''),
     menu });
 }
 
