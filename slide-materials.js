@@ -125,6 +125,7 @@
   });
   const teacherUnit = Number(params.get('teacherUnit'));
   if (SESS.some(row => row.n === teacherUnit)) openBoard(teacherUnit);
+  else if (params.get('bp-sheet')) openBoard();
   document.addEventListener('click',e => {
     const a = e.target.closest('a.ai-material-open');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
