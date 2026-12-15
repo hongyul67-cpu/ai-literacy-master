@@ -22,6 +22,19 @@
     '최종 발표': ['가상 시험표 P1 · 발표의 근거 찾기', 15],
     '한 학기를 돌아보며': ['동료 발표 F·G·H · 성찰문 고치기', 16]
   };
+  // 같은 발문·상황을 쓰는 제출 과제(실습과제 도구 모음). 화면 캡처를 붙여 파일로 내는 응용 활동이다.
+  const TOOLS = 'https://hongyul67-cpu.github.io/ai-task-tools/';
+  const tasks = {
+    'SenGPT 첫 대화': ['SenGPT 접속하고 첫 대화 나누기','실습Ⅱ-1-01_SenGPT_접속하기'],
+    '오늘의 실습': ['네 가지 AI에게 같은 질문 던지기','실습Ⅱ-1-02_네가지AI_비교'],
+    '“이력서 써줘” — 뭔가 부족하지 않나요?': ['RCIF로 프롬프트 업그레이드하기','실습Ⅱ-1-03_RCIF_프롬프트업그레이드'],
+    '한 번에 완성되지 않아도 괜찮다': ['실전 팁으로 프롬프트 다듬기','실습Ⅱ-1-04_실전팁_프롬프트다듬기'],
+    'AI에게 비판받기': ['내 기획안, AI에게 비판받기','실습Ⅱ-4-03_기획안_AI비판받기'],
+    '체험 — 팀별로 하나 골라 입력': ['할루시네이션 체험하기','실습Ⅱ-1-05_할루시네이션체험'],
+    '“안녕하세요 견적 빨리 보내주세요”': ['이메일 구성 요소 점검하기','실습Ⅱ-2-03_이메일구성요소점검'],
+    '회의록은 사실 기록': ['메모를 회의록으로 정리하기','실습Ⅱ-3-03_메모_회의록정리']
+  };
+  const taskURL = t => TOOLS + encodeURIComponent('AI실습과제_제출도구.html') + '?form=' + encodeURIComponent('assignments/' + tasks[t][1] + '.json');
   const params = new URLSearchParams(location.search);
   const mode = params.get('material');
   const idx = Number(params.get('slide'));
@@ -38,7 +51,7 @@
     body.ai-resource{background:#fff;color:#182d32}.ai-resource .wrap{max-width:820px;margin:auto}.ai-resource .wrap>.top,.ai-resource .lbox,.ai-resource .lnav{display:none!important}
     .ai-resource #view>.card{padding:1em}.ai-resource #view>:not(.ai-visible){display:none!important}.ai-resource [data-copy],.ai-resource #rcAnchor{display:none!important}
     .ai-sheet{font:16px/1.45 "Malgun Gothic",sans-serif;max-width:780px;margin:auto;padding:1rem;color:#17353a}.ai-sheet h1{font-size:1.35em}.ai-sheet figure,.ai-visible figure{margin:.45em auto}.ai-sheet figure svg,.ai-visible figure svg{max-width:100%;height:auto;max-height:230px}.ai-response{display:block;font-weight:600;margin:.5em 0}.ai-response textarea,.ai-response .line{display:block;box-sizing:border-box;width:100%;margin:.2em 0}.ai-response textarea{font:inherit}.ai-sheet figcaption{font-size:.9em}.ai-sheet h2{font-size:1.05em}.ai-sheet h3{font-size:1em;margin:.7em 0 .15em}.ai-sheet table{border-collapse:collapse;width:100%;font-size:.9em}.ai-sheet th,.ai-sheet td{border:1px solid #7c9294;padding:.2em .35em}.ai-sheet tr{break-inside:avoid}.ai-sheet .line{border-bottom:1px solid #829697;height:1.25em}
-    @media print{@page{size:A4 portrait;margin:13mm}.ai-resource> :not(.ai-sheet){display:none!important}.ai-resource>.ai-sheet{display:block!important;margin:0;padding:0;color:black;font-size:10pt}.ai-sheet .ai-print,.ai-material-links{display:none!important}.ai-sheet h3{break-after:avoid}.ai-sheet .line{height:5mm}.ai-sheet th,.ai-sheet td{padding:1.3mm}.ai-sheet p,.ai-sheet ul{margin:.35em 0}} `;
+    @media print{@page{size:A4 portrait;margin:13mm}.ai-resource:has(>.ai-sheet)> :not(.ai-sheet){display:none!important}.ai-resource:not(:has(>.ai-sheet))> :not(.wrap){display:none!important}.ai-resource .card{break-inside:auto}.ai-resource textarea,.ai-resource tr{break-inside:avoid}.ai-resource>.ai-sheet{display:block!important;margin:0;padding:0;color:black;font-size:10pt}.ai-sheet .ai-print,.ai-material-links{display:none!important}.ai-sheet h3{break-after:avoid}.ai-sheet .line{height:5mm}.ai-sheet th,.ai-sheet td{padding:1.3mm}.ai-sheet p,.ai-sheet ul{margin:.35em 0}} `;
   document.head.append(style);
 
   function contextHTML() {
@@ -90,6 +103,7 @@
     const c = document.createElement('section'); c.className = 'card ai-visible';
     c.innerHTML = contextHTML() + '<p>작업자가 첫 결과를 쓰면 짝이 근거를 짚어 확인합니다. 다음 항목에서 역할을 바꿉니다.</p>';
     c.insertAdjacentHTML('beforeend',slideTask(false));
+    if (tasks[slide.t]) c.insertAdjacentHTML('beforeend','<p class="noprint">응용 · <a href="' + esc(taskURL(slide.t)) + '" target="_blank" rel="noopener">제출 과제 · ' + esc(tasks[slide.t][0]) + '</a> (화면 캡처를 붙여 파일로 냅니다)</p>');
     if (useForm) sheet.classList.add('ai-visible');
     sheet.before(c); saveSlideTask();
   }
@@ -105,6 +119,8 @@
     if (info.learn?.length) links.push(resourceLink('보충 설명',address+'help'));
     const [name,week] = materials[s.t] || [];
     if (week) links.push(resourceLink('다음 적용 · '+name,'handout/class-w'+String(week).padStart(2,'0')+'.html#practice'));
+    if (tasks[s.t]) links.push(resourceLink('응용 · 제출 과제 · '+tasks[s.t][0],taskURL(s.t)),resourceLink('채점 도구(교사용)',TOOLS+encodeURIComponent('과제채점_도구_교사용.html')));
+    if (s.t === '회의록은 사실 기록') links.push(resourceLink('교사 시범용 응용 · 클로드 실습 도우미 「회의록 정리」','https://hongyul67-cpu.github.io/claude-practice/#s2'));
     s.cap = (s.cap || '') + '<nav class="ai-material-links noprint" aria-label="이 설명 장 자료">' + links.join('') + '</nav>';
   });
   const teacherUnit = Number(params.get('teacherUnit'));
